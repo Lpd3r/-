@@ -1,0 +1,2815 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عاداتي — تتبع العادات والمناسبات</title>
+  <style>
+    /* لوحة الألوان الزمردية الداكنة الأصلية */
+    :root {
+      --bg-main: #061410;
+      --bg-panel: #0b1f19;
+      --bg-card: #0f2921;
+      --bg-card-soft: #133329;
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-glow: rgba(16, 185, 129, 0.22);
+      --border: rgba(52, 211, 153, 0.18);
+      --border-strong: rgba(52, 211, 153, 0.38);
+      --text-main: #ecfdf5;
+      --text-muted: #94b8ab;
+      --danger-bg: rgba(127, 29, 29, 0.42);
+      --danger-border: rgba(248, 113, 113, 0.45);
+      --danger-text: #fca5a5;
+      --radius: 20px;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #0d2a21 0%, var(--bg-main) 72%);
+      padding-bottom: 92px;
+    }
+
+    .app-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 14px 36px;
+    }
+
+    .emerald-card {
+      background: linear-gradient(160deg, var(--bg-card) 0%, var(--bg-panel) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .inner-box {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .pill-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--emerald-bright);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .btn {
+      background: var(--emerald);
+      color: #04130e;
+      border: 1px solid transparent;
+      border-radius: 13px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.18s ease, transform 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--emerald-bright);
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      border-radius: 11px;
+    }
+
+    .btn-ghost {
+      background: var(--bg-card-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--border-strong);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(153, 27, 27, 0.58);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-main);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--emerald-bright);
+      box-shadow: 0 0 0 3px var(--emerald-glow);
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .field-group {
+      margin-bottom: 11px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .week-nav-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--emerald), var(--emerald-bright));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* أعمدة الأيام السبعة في إحصائيات الأسبوع */
+    .seven-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 14px;
+      align-items: end;
+    }
+
+    .day-col-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .day-col-pct {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .day-col-well {
+      width: 100%;
+      height: 62px;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    .day-col-bar {
+      width: 100%;
+      background: linear-gradient(180deg, var(--emerald-bright), var(--emerald));
+      border-radius: 7px;
+      min-height: 2px;
+      transition: height 0.25s ease;
+    }
+
+    .day-col-name {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* أزرار ترتيب الأيام (السبت - الجمعة) */
+    .order-days-bar {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+      margin: 10px 0 12px;
+    }
+
+    .order-day-btn {
+      background: var(--bg-main);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 7px 2px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      text-align: center;
+    }
+
+    .order-day-btn.active {
+      background: rgba(16, 185, 129, 0.22);
+      color: var(--emerald-bright);
+      border-color: var(--emerald-bright);
+    }
+
+    .order-day-btn.has-custom::after {
+      content: "";
+      display: block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      margin: 3px auto 0;
+    }
+
+    .order-habit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      cursor: grab;
+      transition: border-color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+      user-select: none;
+    }
+
+    .order-habit-row:active {
+      cursor: grabbing;
+    }
+
+    .order-habit-row.dragging {
+      opacity: 0.55;
+      border-color: var(--emerald-bright);
+    }
+
+    .order-habit-row.drag-over {
+      border-color: var(--emerald-bright);
+      box-shadow: 0 0 0 2px var(--emerald-glow);
+      transform: scale(1.01);
+    }
+
+    .order-rank-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--bg-main);
+      border: 1px solid var(--border-strong);
+      color: var(--emerald-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* أزرار تحديد أيام الأسبوع للعادة */
+    .habit-days-selector {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .habit-day-toggle {
+      background: var(--bg-main);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 2px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      user-select: none;
+    }
+
+    .habit-day-toggle.selected {
+      background: rgba(16, 185, 129, 0.24);
+      color: var(--emerald-bright);
+      border-color: var(--emerald-bright);
+      box-shadow: 0 0 0 1px var(--emerald-glow);
+    }
+
+    .day-pill-mini {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--emerald-bright);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      margin-left: 3px;
+      margin-top: 3px;
+    }
+
+    /* الشريط السفلي الثابت للأقسام الخمسة */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 500;
+      background: rgba(7, 27, 21, 0.96);
+      border-top: 1px solid var(--border-strong);
+      backdrop-filter: blur(10px);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .bottom-nav-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .bottom-tab-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      border-radius: 14px;
+      padding: 6px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .bottom-tab-btn.active {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--emerald-bright);
+      border-color: var(--border-strong);
+    }
+
+    /* كتاب الذكريات ثلاثي الأبعاد */
+    .book-stage {
+      perspective: 1500px;
+      margin: 12px 0;
+    }
+
+    .book-cover {
+      background: linear-gradient(145deg, #071b15, #040d0a);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .book-spread {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      position: relative;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+    }
+
+    .book-spine {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 16px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(0,0,0,0.65), rgba(52,211,153,0.18), rgba(0,0,0,0.75));
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .book-page {
+      min-height: 290px;
+      padding: 14px;
+      background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-card-soft) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .flip-leaf {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .flip-leaf.go-next {
+      right: 50%;
+      transform-origin: right center;
+      opacity: 1;
+      animation: pageFlipNext 0.55s ease forwards;
+    }
+
+    .flip-leaf.go-prev {
+      left: 50%;
+      transform-origin: left center;
+      opacity: 1;
+      animation: pageFlipPrev 0.55s ease forwards;
+    }
+
+    .flip-leaf-panel {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #163b30, #0a1b15);
+      border: 1px solid var(--border-strong);
+    }
+
+    @keyframes pageFlipNext {
+      0% { transform: rotateY(0deg); }
+      50% { transform: rotateY(-85deg); }
+      100% { transform: rotateY(-175deg); opacity: 0; }
+    }
+
+    @keyframes pageFlipPrev {
+      0% { transform: rotateY(0deg); }
+      50% { transform: rotateY(85deg); }
+      100% { transform: rotateY(175deg); opacity: 0; }
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .photo-thumb-box {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+    }
+
+    .photo-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: pointer;
+      display: block;
+    }
+
+    .photo-del-btn {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(6, 20, 16, 0.85);
+      color: var(--danger-text);
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    /* شبكة التقويم */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .cal-cell {
+      min-height: 54px;
+      padding: 6px;
+      border-radius: 11px;
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.84rem;
+    }
+
+    .cal-cell.empty {
+      background: rgba(6, 20, 16, 0.45);
+      border-style: dashed;
+      cursor: default;
+    }
+
+    .cal-cell.selected {
+      border-color: var(--emerald-bright);
+      box-shadow: 0 0 0 2px var(--emerald-glow);
+    }
+
+    .cal-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+    }
+
+    /* النوافذ المنبثقة */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 10, 8, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 1200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 620px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .toast-banner {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1500;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 10px 16px;
+      box-shadow: var(--shadow);
+      font-size: 0.86rem;
+      display: none;
+      max-width: 92vw;
+    }
+
+    .toast-banner.show {
+      display: block;
+    }
+
+    @media (max-width: 560px) {
+      .book-spread {
+        grid-template-columns: 1fr;
+      }
+      .book-spine {
+        display: none;
+      }
+      .book-page {
+        min-height: 220px;
+      }
+      .order-days-bar {
+        gap: 3px;
+      }
+      .order-day-btn {
+        font-size: 0.68rem;
+        padding: 6px 1px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- بطاقة الترويسة العلوية -->
+    <section class="emerald-card">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px;">
+            <span class="pill-emerald">عاداتي</span>
+            <span style="font-size:1.35rem;font-weight:800;">أهلاً <span id="headerUserName">yahya</span></span>
+            <button type="button" onclick="toggleNameEditor()" style="background:none;border:none;color:var(--text-muted);text-decoration:underline;font-size:0.82rem;cursor:pointer;font-family:inherit;">تعديل الاسم</button>
+          </div>
+          <div id="headerFullDate" class="muted"></div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-danger" onclick="openConfirmModal('reset')">إعادة ضبط آمنة</button>
+          <div class="streak-pill" title="السلسلة المتتالية">
+            <span id="headerStreakNum">0</span>
+            <span>🔥</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="nameEditorRow" style="display:none;margin-top:10px;" class="inner-box">
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input id="nameEditorInput" type="text" placeholder="اكتب اسمك..." />
+          <button type="button" class="btn btn-sm" onclick="saveUserName()">حفظ</button>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+        <button type="button" class="btn btn-sm btn-ghost" onclick="exportJsonBackup()">تصدير JSON</button>
+        <button type="button" class="btn btn-sm btn-ghost" onclick="document.getElementById('jsonImportInput').click()">استيراد JSON</button>
+        <input id="jsonImportInput" type="file" accept="application/json,.json" style="display:none" onchange="handleJsonImport(event)" />
+      </div>
+    </section>
+
+    <!-- المحتوى الرئيسي لكل تبويب -->
+    <main id="mainTabContainer"></main>
+  </div>
+
+  <!-- الشريط السفلي الثابت للأقسام الخمسة -->
+  <nav class="bottom-nav" aria-label="التنقل بين الأقسام">
+    <div class="bottom-nav-inner">
+      <button type="button" class="bottom-tab-btn active" data-tab="week" onclick="switchTab('week')">
+        <span>📅</span>
+        <span>الأسبوع</span>
+      </button>
+      <button type="button" class="bottom-tab-btn" data-tab="goals" onclick="switchTab('goals')">
+        <span>🎯</span>
+        <span>الأهداف</span>
+      </button>
+      <button type="button" class="bottom-tab-btn" data-tab="calendar" onclick="switchTab('calendar')">
+        <span>🗓️</span>
+        <span>التقويم</span>
+      </button>
+      <button type="button" class="bottom-tab-btn" data-tab="memories" onclick="switchTab('memories')">
+        <span>📖</span>
+        <span>ذكريات</span>
+      </button>
+      <button type="button" class="bottom-tab-btn" data-tab="habits" onclick="switchTab('habits')">
+        <span>✅</span>
+        <span>عاداتي</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- نافذة تجهيز المناسبة والتنبيه -->
+  <div id="prepModal" class="modal-backdrop" onclick="if(event.target===this)closePrepModal()">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <h3 id="prepModalTitle" style="color:var(--emerald-bright);font-size:1.05rem;">تجهيز المناسبة</h3>
+        <button type="button" class="btn btn-sm btn-ghost" onclick="closePrepModal()">إغلاق</button>
+      </div>
+      <div id="prepModalBody"></div>
+    </div>
+  </div>
+
+  <!-- نافذة أسابيع الشهر وإجمالي الشهر -->
+  <div id="monthWeeksModal" class="modal-backdrop" onclick="if(event.target===this)closeMonthWeeksModal()">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <h3 style="color:var(--emerald-bright);font-size:1.05rem;">إحصائيات أسابيع الشهر ومجموع الشهر</h3>
+        <button type="button" class="btn btn-sm btn-ghost" onclick="closeMonthWeeksModal()">إغلاق</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px;">
+        <div>
+          <label class="field-label">الشهر</label>
+          <select id="monthPickerSelect" onchange="renderMonthWeeksDetails()"></select>
+        </div>
+        <div>
+          <label class="field-label">السنة</label>
+          <select id="yearPickerSelect" onchange="renderMonthWeeksDetails()"></select>
+        </div>
+      </div>
+      <div id="monthWeeksDetails"></div>
+    </div>
+  </div>
+
+  <!-- نافذة التأكيد الآمن -->
+  <div id="confirmModal" class="modal-backdrop" onclick="if(event.target===this)closeConfirmModal()">
+    <div class="modal-card" style="max-width:440px;">
+      <h3 id="confirmModalTitle" style="color:var(--emerald-bright);font-size:1.05rem;margin-bottom:8px;">تأكيد الإجراء</h3>
+      <p id="confirmModalMessage" class="muted" style="margin-bottom:16px;"></p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn btn-sm btn-ghost" onclick="closeConfirmModal()">إلغاء</button>
+        <button type="button" class="btn btn-sm btn-danger" onclick="executeConfirmedAction()">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة معاينة الصور -->
+  <div id="imageModal" class="modal-backdrop" onclick="if(event.target===this)closeImageModal()">
+    <div class="modal-card" style="text-align:center;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <span id="imageModalCaption" style="font-weight:700;color:var(--emerald-bright);">معاينة الصورة</span>
+        <button type="button" class="btn btn-sm btn-ghost" onclick="closeImageModal()">إغلاق</button>
+      </div>
+      <img id="imageModalSrc" src="" alt="معاينة" style="max-width:100%;max-height:66vh;border-radius:14px;display:block;margin:0 auto;" />
+    </div>
+  </div>
+
+  <!-- نافذة إضافة وتعديل وتسمية المخطوطة -->
+  <div id="manuscriptModal" class="modal-backdrop" onclick="if(event.target===this)closeManuscriptModal()">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <h3 id="manuscriptModalTitle" style="color:var(--emerald-bright);font-size:1.08rem;">إضافة مخطوطة جديدة</h3>
+        <button type="button" class="btn btn-sm btn-ghost" onclick="closeManuscriptModal()">إغلاق</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">اسم المخطوطة</label>
+        <input id="msTitleField" type="text" placeholder="مثال: مخطوطة الانضباط الصباحي / تحدي 30 يوم" />
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;" class="field-group">
+        <div>
+          <label class="field-label">تاريخ البداية</label>
+          <input id="msStartDateField" type="date" />
+        </div>
+        <div>
+          <label class="field-label">تاريخ النهاية</label>
+          <input id="msEndDateField" type="date" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">أو اختر مدة سريعة</label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-ghost" onclick="applyManuscriptQuickDuration(7)">7 أيام</button>
+          <button type="button" class="btn btn-sm btn-ghost" onclick="applyManuscriptQuickDuration(14)">14 يوم</button>
+          <button type="button" class="btn btn-sm btn-ghost" onclick="applyManuscriptQuickDuration(21)">21 يوم</button>
+          <button type="button" class="btn btn-sm btn-ghost" onclick="applyManuscriptQuickDuration(30)">30 يوم</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">ملاحظة أو وصف للنظام اليومي (اختياري)</label>
+        <textarea id="msNoteField" placeholder="اكتب الهدف من هذه المخطوطة أو قواعد الالتزام..." style="min-height:64px;"></textarea>
+      </div>
+
+      <div class="inner-box" style="margin-bottom:14px;">
+        <div style="font-weight:700;color:var(--emerald-bright);font-size:0.9rem;margin-bottom:8px;">العادات والنظام اليومي داخل المخطوطة</div>
+        <div style="display:grid;grid-template-columns:1fr auto auto;gap:6px;margin-bottom:8px;">
+          <input id="msHabitInput" type="text" placeholder="أضف عادة أو مهمة يومية..." />
+          <input id="msHabitTimeInput" type="text" placeholder="الوقت (مثال: 06:30)" style="width:120px;" />
+          <button type="button" class="btn btn-sm" onclick="addDraftManuscriptHabit()">إضافة</button>
+        </div>
+        <div id="msDraftHabitsList"></div>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn btn-sm btn-ghost" onclick="closeManuscriptModal()">إلغاء</button>
+        <button type="button" class="btn btn-sm" onclick="saveManuscriptFromModal()">حفظ المخطوطة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تعديل العادة وأيامها المحددة -->
+  <div id="editHabitModal" class="modal-backdrop" onclick="if(event.target===this)closeEditHabitModal()">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <h3 style="color:var(--emerald-bright);font-size:1.08rem;">تعديل العادة وأيامها المحددة</h3>
+        <button type="button" class="btn btn-sm btn-ghost" onclick="closeEditHabitModal()">إغلاق</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">اسم العادة</label>
+        <input id="editHabitNameField" type="text" placeholder="اسم العادة..." />
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;" class="field-group">
+        <div>
+          <label class="field-label">التصنيف</label>
+          <input id="editHabitCatField" type="text" />
+        </div>
+        <div>
+          <label class="field-label">مدة المؤقت (بالدقائق)</label>
+          <input id="editHabitMinField" type="number" min="1" max="360" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <label class="field-label" style="margin-bottom:0;">أيام التكرار المحددة</label>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-ghost" style="padding:3px 8px;font-size:0.74rem;" onclick="applyPresetDays('edit','all')">كل الأيام</button>
+            <button type="button" class="btn btn-sm btn-ghost" style="padding:3px 8px;font-size:0.74rem;" onclick="applyPresetDays('edit','work')">أيام العمل</button>
+            <button type="button" class="btn btn-sm btn-ghost" style="padding:3px 8px;font-size:0.74rem;" onclick="applyPresetDays('edit','weekend')">نهاية الأسبوع</button>
+          </div>
+        </div>
+        <div id="editHabitDaysSelector" class="habit-days-selector"></div>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+        <button type="button" class="btn btn-sm btn-ghost" onclick="closeEditHabitModal()">إلغاء</button>
+        <button type="button" class="btn btn-sm" onclick="saveEditedHabit()">حفظ التعديلات</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "aadati_dark_forest_v1";
+
+    /* أسماء أيام الأسبوع مرتبة من السبت إلى الجمعة مع رقم getDay() المطابق */
+    const WEEK_DAY_OPTIONS = [
+      { key: "6", label: "السبت", short: "سبت" },
+      { key: "0", label: "الأحد", short: "أحد" },
+      { key: "1", label: "الاثنين", short: "إثنين" },
+      { key: "2", label: "الثلاثاء", short: "ثلاثاء" },
+      { key: "3", label: "الأربعاء", short: "أربعاء" },
+      { key: "4", label: "الخميس", short: "خميس" },
+      { key: "5", label: "الجمعة", short: "جمعة" }
+    ];
+
+    function getTodayISO() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+
+    function getWeekdayKeyFromISO(iso) {
+      try {
+        const d = new Date(iso + "T12:00:00");
+        if (Number.isNaN(d.getTime())) return String(new Date().getDay());
+        return String(d.getDay());
+      } catch (_) {
+        return String(new Date().getDay());
+      }
+    }
+
+    function getWeekdayLabelByKey(key) {
+      const found = WEEK_DAY_OPTIONS.find(d => d.key === String(key));
+      return found ? found.label : "";
+    }
+
+    function createCleanDefaultState() {
+      const today = getTodayISO();
+      const now = new Date();
+      return {
+        userName: "yahya",
+        activeTab: "week",
+        weekOffset: 0,
+        selectedDate: today,
+        calYear: now.getFullYear(),
+        calMonth: now.getMonth(),
+        alertDismissed: false,
+        bookPageIndex: 0,
+        bookSearch: "",
+        bookCategory: "الكل",
+        bookYear: "الكل",
+        habits: [],
+        /* ترتيب العادات المخصص لكل يوم: مفتاحه رقم اليوم (0..6) وقيمته مصفوفة معرّفات العادات */
+        dailyHabitOrder: {},
+        selectedOrderDay: String(now.getDay()),
+        goals: [],
+        events: [
+          {
+            id: "ev_wedding_140",
+            date: "2027-05-05",
+            title: "عرس",
+            checklist: [
+              { id: "chk_1", text: "تأكيد الحجز والمواعيد", done: false },
+              { id: "chk_2", text: "تجهيز المستلزمات الأساسية", done: false }
+            ]
+          }
+        ],
+        memories: [],
+        manuscripts: []
+      };
+    }
+
+    let state = loadStateSafe();
+    let pendingConfirmAction = null;
+    let pendingImportPayload = null;
+    let bookFlipClass = "";
+
+    /* متغيرات المؤقت الموجه عبر DOM لمنع تجميد الواجهة */
+    let activeTimerHabitId = null;
+    let timerRemainingSec = 0;
+    let timerIntervalHandle = null;
+    let toastTimer = null;
+
+    /* متغيرات مؤقتة لإدارة نافذة المخطوطات */
+    let editingManuscriptId = null;
+    let draftManuscriptHabits = [];
+    let pendingDeleteManuscriptId = null;
+    let expandedManuscriptIds = {};
+
+    /* متغيرات تحديد الأيام للعادة الجديدة أو قيد التعديل */
+    const ALL_WEEK_DAYS_NUMS = [0, 1, 2, 3, 4, 5, 6];
+    let newHabitSelectedDays = [...ALL_WEEK_DAYS_NUMS];
+    let editingHabitId = null;
+    let editHabitSelectedDays = [...ALL_WEEK_DAYS_NUMS];
+
+    /* متغير السحب والإفلات لترتيب العادات */
+    let draggingHabitId = null;
+
+    function getHabitDays(habit) {
+      if (habit && Array.isArray(habit.days) && habit.days.length > 0) {
+        return habit.days.map(Number).filter(n => n >= 0 && n <= 6);
+      }
+      return [...ALL_WEEK_DAYS_NUMS];
+    }
+
+    function isHabitScheduledForDayKey(habit, dayKey) {
+      const target = Number(dayKey);
+      return getHabitDays(habit).includes(target);
+    }
+
+    function isHabitScheduledForDateISO(habit, iso) {
+      const dayKey = getWeekdayKeyFromISO(iso);
+      return isHabitScheduledForDayKey(habit, dayKey);
+    }
+
+    function formatHabitDaysBadgesHTML(habit) {
+      const days = getHabitDays(habit);
+      if (days.length === 7) {
+        return `<span class="day-pill-mini">يومياً</span>`;
+      }
+      return WEEK_DAY_OPTIONS
+        .filter(opt => days.includes(Number(opt.key)))
+        .map(opt => `<span class="day-pill-mini">${opt.label}</span>`)
+        .join("");
+    }
+
+    function toggleNewHabitDay(dayNum) {
+      const idx = newHabitSelectedDays.indexOf(dayNum);
+      if (idx === -1) {
+        newHabitSelectedDays.push(dayNum);
+      } else {
+        if (newHabitSelectedDays.length <= 1) {
+          showToast("يجب اختيار يوم واحد على الأقل للعادة.");
+          return;
+        }
+        newHabitSelectedDays.splice(idx, 1);
+      }
+      renderNewHabitDaysSelector();
+    }
+
+    function toggleEditHabitDay(dayNum) {
+      const idx = editHabitSelectedDays.indexOf(dayNum);
+      if (idx === -1) {
+        editHabitSelectedDays.push(dayNum);
+      } else {
+        if (editHabitSelectedDays.length <= 1) {
+          showToast("يجب اختيار يوم واحد على الأقل للعادة.");
+          return;
+        }
+        editHabitSelectedDays.splice(idx, 1);
+      }
+      renderEditHabitDaysSelector();
+    }
+
+    function applyPresetDays(mode, preset) {
+      let target = [...ALL_WEEK_DAYS_NUMS];
+      if (preset === "work") {
+        // أيام العمل في ليبيا والعالم العربي: الأحد إلى الخميس
+        target = [0, 1, 2, 3, 4];
+      } else if (preset === "weekend") {
+        // نهاية الأسبوع: الجمعة والسبت
+        target = [5, 6];
+      }
+      if (mode === "new") {
+        newHabitSelectedDays = target;
+        renderNewHabitDaysSelector();
+      } else {
+        editHabitSelectedDays = target;
+        renderEditHabitDaysSelector();
+      }
+    }
+
+    function renderNewHabitDaysSelector() {
+      const box = document.getElementById("newHabitDaysSelector");
+      if (!box) return;
+      box.innerHTML = WEEK_DAY_OPTIONS.map(d => {
+        const num = Number(d.key);
+        const sel = newHabitSelectedDays.includes(num);
+        return `<button type="button" class="habit-day-toggle ${sel ? "selected" : ""}" onclick="toggleNewHabitDay(${num})" title="${d.label}">${d.short}</button>`;
+      }).join("");
+    }
+
+    function renderEditHabitDaysSelector() {
+      const box = document.getElementById("editHabitDaysSelector");
+      if (!box) return;
+      box.innerHTML = WEEK_DAY_OPTIONS.map(d => {
+        const num = Number(d.key);
+        const sel = editHabitSelectedDays.includes(num);
+        return `<button type="button" class="habit-day-toggle ${sel ? "selected" : ""}" onclick="toggleEditHabitDay(${num})" title="${d.label}">${d.short}</button>`;
+      }).join("");
+    }
+
+    function openEditHabitModal(habitId) {
+      const h = state.habits.find(x => x.id === habitId);
+      if (!h) return;
+      editingHabitId = habitId;
+      document.getElementById("editHabitNameField").value = h.name || "";
+      document.getElementById("editHabitCatField").value = h.category || "عام";
+      document.getElementById("editHabitMinField").value = Number(h.minutes || 20);
+      editHabitSelectedDays = [...getHabitDays(h)];
+      renderEditHabitDaysSelector();
+      document.getElementById("editHabitModal").classList.add("open");
+      document.getElementById("editHabitNameField").focus();
+    }
+
+    function closeEditHabitModal() {
+      document.getElementById("editHabitModal").classList.remove("open");
+      editingHabitId = null;
+    }
+
+    function saveEditedHabit() {
+      if (!editingHabitId) return;
+      const h = state.habits.find(x => x.id === editingHabitId);
+      if (!h) return;
+      const name = document.getElementById("editHabitNameField").value.trim();
+      const category = document.getElementById("editHabitCatField").value.trim() || "عام";
+      const minutes = Math.max(1, Number(document.getElementById("editHabitMinField").value || 20));
+      if (!name) {
+        showToast("يرجى إدخال اسم العادة.");
+        return;
+      }
+      if (!editHabitSelectedDays.length) {
+        showToast("يجب اختيار يوم واحد على الأقل.");
+        return;
+      }
+      h.name = name;
+      h.category = category;
+      h.minutes = minutes;
+      h.days = [...new Set(editHabitSelectedDays)].sort((a, b) => a - b);
+      saveStateSafe();
+      closeEditHabitModal();
+      renderApp();
+      showToast("تم تحديث العادة وأيامها المحددة.");
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById("toastBanner");
+      if (!banner) return;
+      banner.textContent = msg;
+      banner.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.remove("show"), 3200);
+    }
+
+    function loadStateSafe() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createCleanDefaultState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return createCleanDefaultState();
+        return {
+          ...createCleanDefaultState(),
+          ...parsed,
+          habits: Array.isArray(parsed.habits) ? parsed.habits : [],
+          dailyHabitOrder: parsed.dailyHabitOrder && typeof parsed.dailyHabitOrder === "object" && !Array.isArray(parsed.dailyHabitOrder) ? parsed.dailyHabitOrder : {},
+          selectedOrderDay: parsed.selectedOrderDay !== undefined ? String(parsed.selectedOrderDay) : String(new Date().getDay()),
+          goals: Array.isArray(parsed.goals) ? parsed.goals : [],
+          events: Array.isArray(parsed.events) ? parsed.events : [],
+          memories: Array.isArray(parsed.memories) ? parsed.memories : [],
+          manuscripts: Array.isArray(parsed.manuscripts) ? parsed.manuscripts : []
+        };
+      } catch (_) {
+        return createCleanDefaultState();
+      }
+    }
+
+    function saveStateSafe() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        return true;
+      } catch (_) {
+        showToast("تعذر الحفظ المحلي: مساحة المتصفح ممتلئة. يُنصح بتصدير JSON.");
+        return false;
+      }
+    }
+    /* إرجاع قائمة العادات مرتبة حسب اليوم المحدد (فقط العادات المجدولة لهذا اليوم) */
+    function getOrderedHabitsForDayKey(dayKey) {
+      const k = String(dayKey);
+      const scheduled = state.habits.filter(h => isHabitScheduledForDayKey(h, k));
+      const customIds = state.dailyHabitOrder && Array.isArray(state.dailyHabitOrder[k])
+        ? state.dailyHabitOrder[k]
+        : null;
+      if (!customIds || !customIds.length) {
+        return scheduled;
+      }
+      const habitMap = new Map(scheduled.map(h => [h.id, h]));
+      const ordered = [];
+      const seen = new Set();
+      customIds.forEach(id => {
+        if (habitMap.has(id) && !seen.has(id)) {
+          ordered.push(habitMap.get(id));
+          seen.add(id);
+        }
+      });
+      scheduled.forEach(h => {
+        if (!seen.has(h.id)) {
+          ordered.push(h);
+        }
+      });
+      return ordered;
+    }
+
+    function hasCustomOrderForDayKey(dayKey) {
+      const k = String(dayKey);
+      return !!(state.dailyHabitOrder && Array.isArray(state.dailyHabitOrder[k]) && state.dailyHabitOrder[k].length > 0);
+    }
+
+    function selectOrderDay(dayKey) {
+      state.selectedOrderDay = String(dayKey);
+      saveStateSafe();
+      renderApp();
+    }
+
+    function moveHabitInDayOrder(dayKey, habitId, direction) {
+      const k = String(dayKey);
+      const currentList = getOrderedHabitsForDayKey(k).map(h => h.id);
+      const idx = currentList.indexOf(habitId);
+      if (idx === -1) return;
+      const targetIdx = idx + direction;
+      if (targetIdx < 0 || targetIdx >= currentList.length) return;
+      const temp = currentList[idx];
+      currentList[idx] = currentList[targetIdx];
+      currentList[targetIdx] = temp;
+
+      state.dailyHabitOrder = state.dailyHabitOrder || {};
+      state.dailyHabitOrder[k] = currentList;
+      saveStateSafe();
+      renderApp();
+    }
+
+    function resetDayOrderToDefault(dayKey) {
+      const k = String(dayKey);
+      if (state.dailyHabitOrder && state.dailyHabitOrder[k]) {
+        delete state.dailyHabitOrder[k];
+        saveStateSafe();
+        renderApp();
+        showToast(`تمت إعادة ترتيب يوم ${getWeekdayLabelByKey(k)} إلى الترتيب الافتراضي.`);
+      }
+    }
+
+    /* معالجات السحب والإفلات لترتيب العادات */
+    function handleOrderDragStart(event, habitId) {
+      draggingHabitId = habitId;
+      event.currentTarget.classList.add("dragging");
+      try {
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData("text/plain", habitId);
+      } catch (_) {}
+    }
+
+    function handleOrderDragOver(event) {
+      event.preventDefault();
+      event.currentTarget.classList.add("drag-over");
+    }
+
+    function handleOrderDragLeave(event) {
+      event.currentTarget.classList.remove("drag-over");
+    }
+
+    function handleOrderDrop(event, targetHabitId, dayKey) {
+      event.preventDefault();
+      event.currentTarget.classList.remove("drag-over");
+      const sourceId = draggingHabitId || (event.dataTransfer && event.dataTransfer.getData("text/plain"));
+      draggingHabitId = null;
+      if (!sourceId || sourceId === targetHabitId) return;
+
+      const k = String(dayKey);
+      const list = getOrderedHabitsForDayKey(k).map(h => h.id);
+      const fromIdx = list.indexOf(sourceId);
+      const toIdx = list.indexOf(targetHabitId);
+      if (fromIdx === -1 || toIdx === -1) return;
+
+      const [moved] = list.splice(fromIdx, 1);
+      list.splice(toIdx, 0, moved);
+
+      state.dailyHabitOrder = state.dailyHabitOrder || {};
+      state.dailyHabitOrder[k] = list;
+      saveStateSafe();
+      renderApp();
+    }
+
+    function handleOrderDragEnd(event) {
+      draggingHabitId = null;
+      document.querySelectorAll(".order-habit-row").forEach(el => {
+        el.classList.remove("dragging", "drag-over");
+      });
+    }
+
+    function escapeHTML(str) {
+      return String(str || "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function escapeAttr(str) {
+      return escapeHTML(str).replace(/`/g, "&#96;");
+    }
+
+    function formatArabicFullDate(iso) {
+      try {
+        const d = new Date(iso + "T12:00:00");
+        if (Number.isNaN(d.getTime())) return iso;
+        return d.toLocaleDateString("ar", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+      } catch (_) {
+        return iso;
+      }
+    }
+
+    function formatShortDate(iso) {
+      if (!iso) return "";
+      const p = iso.split("-");
+      return p.length === 3 ? `${p[2]}/${p[1]}` : iso;
+    }
+
+    function getWeekDaysList(weekOffset = 0) {
+      const base = new Date(getTodayISO() + "T12:00:00");
+      base.setDate(base.getDate() + weekOffset * 7);
+      const dayOfWeek = base.getDay();
+      const startOfWeek = new Date(base);
+      startOfWeek.setDate(base.getDate() - dayOfWeek);
+
+      const list = [];
+      for (let i = 0; i < 7; i++) {
+        const cur = new Date(startOfWeek);
+        cur.setDate(startOfWeek.getDate() + i);
+        const iso = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, "0")}-${String(cur.getDate()).padStart(2, "0")}`;
+        list.push({
+          iso,
+          shortName: cur.toLocaleDateString("ar", { weekday: "short" }),
+          dayNum: cur.getDate()
+        });
+      }
+      return list;
+    }
+
+    function calculateStreakCount() {
+      if (!state.habits.length) return 0;
+      let streak = 0;
+      const cursor = new Date(getTodayISO() + "T12:00:00");
+      for (let i = 0; i < 365; i++) {
+        const iso = `${cursor.getFullYear()}-${String(cursor.getMonth() + 1).padStart(2, "0")}-${String(cursor.getDate()).padStart(2, "0")}`;
+        const anyDone = state.habits.some(h => h.completedDates && h.completedDates[iso]);
+        if (anyDone) {
+          streak++;
+          cursor.setDate(cursor.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function toggleNameEditor() {
+      const row = document.getElementById("nameEditorRow");
+      const input = document.getElementById("nameEditorInput");
+      if (!row || !input) return;
+      const isOpen = row.style.display === "block";
+      row.style.display = isOpen ? "none" : "block";
+      if (!isOpen) {
+        input.value = state.userName || "yahya";
+        input.focus();
+      }
+    }
+
+    function saveUserName() {
+      const input = document.getElementById("nameEditorInput");
+      if (!input) return;
+      const val = input.value.trim();
+      if (!val) {
+        showToast("يرجى إدخال اسم صالح.");
+        return;
+      }
+      state.userName = val;
+      saveStateSafe();
+      document.getElementById("nameEditorRow").style.display = "none";
+      renderApp();
+      showToast("تم تحديث الاسم.");
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      saveStateSafe();
+      document.querySelectorAll(".bottom-tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      renderApp();
+    }
+
+    function renderApp() {
+      document.getElementById("headerUserName").textContent = state.userName || "yahya";
+      document.getElementById("headerFullDate").textContent = formatArabicFullDate(getTodayISO());
+      document.getElementById("headerStreakNum").textContent = String(calculateStreakCount());
+
+      document.querySelectorAll(".bottom-tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === state.activeTab);
+      });
+
+      const container = document.getElementById("mainTabContainer");
+      if (state.activeTab === "week") {
+        container.innerHTML = buildWeekViewHTML();
+      } else if (state.activeTab === "goals") {
+        container.innerHTML = buildGoalsViewHTML();
+      } else if (state.activeTab === "calendar") {
+        container.innerHTML = buildCalendarViewHTML();
+      } else if (state.activeTab === "memories") {
+        container.innerHTML = buildMemoriesViewHTML();
+      } else {
+        container.innerHTML = buildHabitsViewHTML();
+      }
+
+      syncTimerDOM();
+    }
+
+    function buildWeekViewHTML() {
+      const days = getWeekDaysList(state.weekOffset);
+      let totalTasks = 0;
+      let doneTasks = 0;
+
+      const dayStats = days.map(d => {
+        const scheduledForDay = state.habits.filter(h => isHabitScheduledForDateISO(h, d.iso));
+        const dayTotal = scheduledForDay.length;
+        totalTasks += dayTotal;
+        let dayDone = 0;
+        scheduledForDay.forEach(h => {
+          if (h.completedDates && h.completedDates[d.iso]) {
+            dayDone++;
+            doneTasks++;
+          }
+        });
+        const pct = dayTotal ? Math.round((dayDone / dayTotal) * 100) : 0;
+        return { ...d, dayDone, dayTotal, pct };
+      });
+
+      const weekPct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+
+      const activeEvent = !state.alertDismissed
+        ? state.events
+            .filter(ev => ev.date >= getTodayISO())
+            .sort((a, b) => a.date.localeCompare(b.date))[0] || null
+        : null;
+
+      let alertCardHTML = "";
+      if (activeEvent) {
+        const diffMs = new Date(activeEvent.date + "T00:00:00") - new Date(getTodayISO() + "T00:00:00");
+        const daysLeft = Math.max(0, Math.ceil(diffMs / 86400000));
+        const steps = Array.isArray(activeEvent.checklist) ? activeEvent.checklist : [];
+        const prepPct = steps.length
+          ? Math.round((steps.filter(s => s.done).length / steps.length) * 100)
+          : 0;
+
+        alertCardHTML = `
+          <section class="emerald-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <button type="button" onclick="dismissAlertBanner()" title="إخفاء" style="background:none;border:none;color:var(--text-muted);font-size:1.15rem;cursor:pointer;padding:2px 6px;">✕</button>
+              <div style="font-weight:800;font-size:0.98rem;">🔔 تنبيهات ومتابعة</div>
+            </div>
+            <div class="inner-box" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <button type="button" onclick="openPrepModal('${escapeAttr(activeEvent.id)}')" style="background:none;border:none;color:var(--emerald-bright);text-decoration:underline;font-weight:700;font-size:0.86rem;cursor:pointer;font-family:inherit;">فتح التجهيز</button>
+              <div style="font-weight:700;font-size:0.92rem;">
+                📌 ${escapeHTML(activeEvent.title)} (باقي ${daysLeft} يوم • تجهيز ${prepPct}%)
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      const weekLabel = state.weekOffset === 0
+        ? "هذا الأسبوع"
+        : state.weekOffset < 0
+          ? `أسبوع (${Math.abs(state.weekOffset)} سابق)`
+          : `أسبوع (${state.weekOffset} قادم)`;
+
+      /* تطبيق الترتيب المخصص ليوم state.selectedDate في عرض الأسبوع */
+      const selectedDayKey = getWeekdayKeyFromISO(state.selectedDate);
+      const selectedDayLabel = getWeekdayLabelByKey(selectedDayKey);
+      const isCustomOrderActive = hasCustomOrderForDayKey(selectedDayKey);
+      const orderedHabitsForSelectedDay = getOrderedHabitsForDayKey(selectedDayKey);
+      const habitsListHTML = orderedHabitsForSelectedDay.length === 0
+        ? `
+          <section class="emerald-card" style="text-align:center;padding:22px 16px;">
+            <p class="muted">${state.habits.length === 0
+              ? `لا توجد عادات مضافة بعد. اذهب إلى تبويب <strong>عاداتي</strong> لإضافة أول عادة.`
+              : `لا توجد عادات مجدولة ليوم <strong>${selectedDayLabel}</strong> (${formatShortDate(state.selectedDate)}).`}</p>
+          </section>
+        `
+        : `
+          <section class="emerald-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+              <div>
+                <span style="font-weight:800;color:var(--emerald-bright);">عادات يوم ${selectedDayLabel} (${weekLabel})</span>
+                ${isCustomOrderActive ? `<span class="pill-emerald" style="margin-right:6px;font-size:0.72rem;padding:2px 8px;">ترتيب مخصص</span>` : ""}
+              </div>
+              <span class="pill-emerald">${orderedHabitsForSelectedDay.length} عادة</span>
+            </div>
+            ${orderedHabitsForSelectedDay.map((h, idx) => {
+              const isSelectedDone = !!(h.completedDates && h.completedDates[state.selectedDate]);
+              const proofImg = h.proofs && h.proofs[state.selectedDate];
+              return `
+                <div class="inner-box" style="margin-bottom:10px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <div style="display:flex;align-items:flex-start;gap:8px;">
+                      <span class="order-rank-badge" style="margin-top:2px;">${idx + 1}</span>
+                      <div>
+                        <strong>${escapeHTML(h.name)}</strong>
+                        <span class="pill-emerald" style="margin-right:6px;">${escapeHTML(h.category || "عام")}</span>
+                        <div class="muted">مدة التركيز: ${Number(h.minutes || 15)} دقيقة • يوم ${formatShortDate(state.selectedDate)}</div>
+                      </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      ${proofImg ? `<img src="${proofImg}" onclick="openImageModal('${proofImg}','إثبات: ${escapeAttr(h.name)}')" alt="إثبات" style="width:38px;height:38px;border-radius:9px;object-fit:cover;border:1px solid var(--border);cursor:pointer;" />` : ""}
+                      <button type="button" class="btn btn-sm ${isSelectedDone ? "btn-ghost" : ""}" onclick="toggleHabitCompletion('${escapeAttr(h.id)}','${state.selectedDate}')">${isSelectedDone ? "مكتمل ✓" : "إتمام"}</button>
+                      <label class="btn btn-sm btn-ghost" style="cursor:pointer;">
+                        إثبات
+                        <input type="file" accept="image/*" style="display:none" onchange="handleHabitProofUpload('${escapeAttr(h.id)}','${state.selectedDate}',event)" />
+                      </label>
+                      <button type="button" class="btn btn-sm btn-ghost" onclick="toggleFocusTimerForHabit('${escapeAttr(h.id)}',${Number(h.minutes || 15)})">مؤقت</button>
+                    </div>
+                  </div>
+                  <div id="timerReadout_${escapeAttr(h.id)}" class="muted" style="margin-top:6px;display:none;"></div>
+                </div>
+              `;
+            }).join("")}
+          </section>
+        `;
+
+      return `
+        ${alertCardHTML}
+
+        <section class="emerald-card">
+          <div class="week-nav-row">
+            <button type="button" class="btn btn-ghost" onclick="shiftWeek(-1)">← السابق</button>
+            <button type="button" class="btn btn-ghost" onclick="shiftWeek(0)">هذا الأسبوع</button>
+            <button type="button" class="btn btn-ghost" onclick="shiftWeek(1)">التالي →</button>
+          </div>
+        </section>
+
+        ${habitsListHTML}
+
+        <section class="emerald-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <button type="button" class="btn btn-sm btn-ghost" onclick="openMonthWeeksModal()">أسابيع الشهر</button>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="pill-emerald">${doneTasks} من ${totalTasks} مهمة</span>
+              <span style="font-weight:800;font-size:1.05rem;">📊 إحصائيات الأسبوع</span>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;">
+            <span style="font-size:1.35rem;font-weight:800;color:var(--emerald-bright);">${weekPct}%</span>
+            <span class="muted">نسبة الإنجاز الأسبوعي</span>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${weekPct}%"></div>
+          </div>
+
+          <div class="seven-days-grid">
+            ${dayStats.map(d => {
+              const isSel = d.iso === state.selectedDate;
+              return `
+                <div class="day-col-item" onclick="selectDateFromWeek('${d.iso}')" style="cursor:pointer;">
+                  <span class="day-col-pct">${d.pct}%</span>
+                  <div class="day-col-well" style="${isSel ? "border-color:var(--emerald-bright);" : ""}">
+                    <div class="day-col-bar" style="height:${d.pct}%"></div>
+                  </div>
+                  <span class="day-col-name" style="${isSel ? "color:var(--emerald-bright);font-weight:700;" : ""}">${d.shortName}</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function shiftWeek(delta) {
+      if (delta === 0) {
+        state.weekOffset = 0;
+        state.selectedDate = getTodayISO();
+      } else {
+        state.weekOffset += delta;
+        const list = getWeekDaysList(state.weekOffset);
+        if (list[0]) state.selectedDate = list[0].iso;
+      }
+      saveStateSafe();
+      renderApp();
+    }
+
+    function selectDateFromWeek(iso) {
+      state.selectedDate = iso;
+      saveStateSafe();
+      renderApp();
+    }
+
+    function dismissAlertBanner() {
+      state.alertDismissed = true;
+      saveStateSafe();
+      renderApp();
+    }
+
+    function toggleHabitCompletion(habitId, dateISO) {
+      const h = state.habits.find(x => x.id === habitId);
+      if (!h) return;
+      h.completedDates = h.completedDates || {};
+      h.completedDates[dateISO] = !h.completedDates[dateISO];
+      saveStateSafe();
+      renderApp();
+    }
+
+    function compressImageToDataUrl(file, maxSide = 760, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const ratio = Math.min(1, maxSide / Math.max(img.width, img.height));
+              const canvas = document.createElement("canvas");
+              canvas.width = Math.max(1, Math.round(img.width * ratio));
+              canvas.height = Math.max(1, Math.round(img.height * ratio));
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL("image/jpeg", quality));
+            } catch (err) {
+              reject(err);
+            }
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleHabitProofUpload(habitId, dateISO, event) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = "";
+      if (!file) return;
+      const h = state.habits.find(x => x.id === habitId);
+      if (!h) return;
+      try {
+        const compressed = await compressImageToDataUrl(file, 720, 0.72);
+        h.proofs = h.proofs || {};
+        h.proofs[dateISO] = compressed;
+        h.completedDates = h.completedDates || {};
+        h.completedDates[dateISO] = true;
+        saveStateSafe();
+        renderApp();
+        showToast("تم حفظ صورة الإثبات وتأكيد الإتمام.");
+      } catch (_) {
+        showToast("تعذر معالجة صورة الإثبات.");
+      }
+    }
+
+    /* تحديث المؤقت مباشرة عبر DOM لتفادي إعادة رسم الصفحة كل ثانية */
+    function syncTimerDOM() {
+      const allReadouts = document.querySelectorAll("[id^='timerReadout_']");
+      allReadouts.forEach(el => {
+        el.style.display = "none";
+        el.textContent = "";
+      });
+      if (!activeTimerHabitId) return;
+      const target = document.getElementById("timerReadout_" + activeTimerHabitId);
+      if (target) {
+        const mins = String(Math.floor(timerRemainingSec / 60)).padStart(2, "0");
+        const secs = String(timerRemainingSec % 60).padStart(2, "0");
+        target.style.display = "block";
+        target.textContent = `⏱️ مؤقت التركيز النشط: ${mins}:${secs}`;
+      }
+    }
+
+    function stopFocusTimerInterval() {
+      if (timerIntervalHandle) {
+        clearInterval(timerIntervalHandle);
+        timerIntervalHandle = null;
+      }
+      activeTimerHabitId = null;
+      timerRemainingSec = 0;
+      syncTimerDOM();
+    }
+
+    function toggleFocusTimerForHabit(habitId, minutes) {
+      if (activeTimerHabitId === habitId) {
+        stopFocusTimerInterval();
+        showToast("تم إيقاف مؤقت التركيز.");
+        return;
+      }
+      if (timerIntervalHandle) {
+        clearInterval(timerIntervalHandle);
+        timerIntervalHandle = null;
+      }
+      activeTimerHabitId = habitId;
+      timerRemainingSec = Math.max(15, Number(minutes || 15) * 60);
+      syncTimerDOM();
+
+      timerIntervalHandle = setInterval(() => {
+        timerRemainingSec--;
+        if (timerRemainingSec <= 0) {
+          const completedHabitId = activeTimerHabitId;
+          stopFocusTimerInterval();
+          const h = state.habits.find(x => x.id === completedHabitId);
+          if (h) {
+            h.completedDates = h.completedDates || {};
+            h.completedDates[state.selectedDate] = true;
+            saveStateSafe();
+            renderApp();
+          }
+          showToast("انتهى مؤقت التركيز وتم تسجيل إتمام العادة!");
+        } else {
+          syncTimerDOM();
+        }
+      }, 1000);
+    }
+
+    /* نافذة تجهيز المناسبة */
+    function openPrepModal(eventId) {
+      const ev = state.events.find(e => e.id === eventId);
+      if (!ev) return;
+      document.getElementById("prepModalTitle").textContent = `تجهيز: ${ev.title}`;
+      const checklist = Array.isArray(ev.checklist) ? ev.checklist : [];
+      document.getElementById("prepModalBody").innerHTML = `
+        <p class="muted" style="margin-bottom:10px;">التاريخ: ${ev.date}</p>
+        ${checklist.length === 0 ? `<p class="muted" style="margin-bottom:10px;">لا توجد خطوات تجهيز بعد.</p>` : checklist.map(item => `
+          <div class="inner-box" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;flex:1;">
+              <input type="checkbox" ${item.done ? "checked" : ""} onchange="togglePrepStep('${escapeAttr(ev.id)}','${escapeAttr(item.id)}')" style="width:auto;" />
+              <span style="${item.done ? "text-decoration:line-through;color:var(--text-muted);" : ""}">${escapeHTML(item.text)}</span>
+            </label>
+          </div>
+        `).join("")}
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <input id="newPrepStepInput" type="text" placeholder="أضف خطوة تجهيز جديدة..." />
+          <button type="button" class="btn btn-sm" onclick="addPrepStep('${escapeAttr(ev.id)}')">إضافة</button>
+        </div>
+      `;
+      document.getElementById("prepModal").classList.add("open");
+    }
+
+    function closePrepModal() {
+      document.getElementById("prepModal").classList.remove("open");
+    }
+
+    function togglePrepStep(eventId, stepId) {
+      const ev = state.events.find(e => e.id === eventId);
+      if (!ev || !Array.isArray(ev.checklist)) return;
+      const st = ev.checklist.find(s => s.id === stepId);
+      if (st) {
+        st.done = !st.done;
+        saveStateSafe();
+        openPrepModal(eventId);
+        renderApp();
+      }
+    }
+
+    function addPrepStep(eventId) {
+      const input = document.getElementById("newPrepStepInput");
+      if (!input) return;
+      const txt = input.value.trim();
+      if (!txt) return;
+      const ev = state.events.find(e => e.id === eventId);
+      if (!ev) return;
+      ev.checklist = Array.isArray(ev.checklist) ? ev.checklist : [];
+      ev.checklist.push({ id: "chk_" + Date.now(), text: txt, done: false });
+      saveStateSafe();
+      openPrepModal(eventId);
+      renderApp();
+    }
+
+    /* نافذة أسابيع الشهر وإحصائيات كل أسبوع منفردة مع مجموع الشهر */
+    function openMonthWeeksModal() {
+      const monthNames = [
+        "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+        "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
+      ];
+      const mSel = document.getElementById("monthPickerSelect");
+      const ySel = document.getElementById("yearPickerSelect");
+
+      mSel.innerHTML = monthNames.map((name, idx) => `<option value="${idx}">${name}</option>`).join("");
+      const curYear = new Date().getFullYear();
+      const years = [curYear - 1, curYear, curYear + 1, curYear + 2];
+      ySel.innerHTML = years.map(yr => `<option value="${yr}">${yr}</option>`).join("");
+
+      mSel.value = String(state.calMonth);
+      ySel.value = String(state.calYear);
+
+      renderMonthWeeksDetails();
+      document.getElementById("monthWeeksModal").classList.add("open");
+    }
+
+    function closeMonthWeeksModal() {
+      document.getElementById("monthWeeksModal").classList.remove("open");
+    }
+
+    function renderMonthWeeksDetails() {
+      const m = Number(document.getElementById("monthPickerSelect").value);
+      const y = Number(document.getElementById("yearPickerSelect").value);
+      state.calMonth = m;
+      state.calYear = y;
+      saveStateSafe();
+
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const weeks = [];
+      let startDay = 1;
+      let weekIndex = 1;
+
+      while (startDay <= daysInMonth) {
+        const endDay = Math.min(daysInMonth, startDay + 6);
+        let doneCount = 0;
+        let possibleCount = 0;
+        let minutesSum = 0;
+
+        for (let d = startDay; d <= endDay; d++) {
+          const iso = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+          const scheduledForDay = state.habits.filter(h => isHabitScheduledForDateISO(h, iso));
+          possibleCount += scheduledForDay.length;
+          scheduledForDay.forEach(h => {
+            if (h.completedDates && h.completedDates[iso]) {
+              doneCount++;
+              minutesSum += Number(h.minutes || 0);
+            }
+          });
+        }
+
+        const pct = possibleCount ? Math.round((doneCount / possibleCount) * 100) : 0;
+        weeks.push({
+          weekIndex,
+          rangeText: `${String(startDay).padStart(2, "0")} - ${String(endDay).padStart(2, "0")}`,
+          doneCount,
+          possibleCount,
+          minutesSum,
+          pct
+        });
+
+        startDay = endDay + 1;
+        weekIndex++;
+      }
+
+      const monthDoneTotal = weeks.reduce((acc, w) => acc + w.doneCount, 0);
+      const monthPossibleTotal = weeks.reduce((acc, w) => acc + w.possibleCount, 0);
+      const monthMinutesTotal = weeks.reduce((acc, w) => acc + w.minutesSum, 0);
+      const monthCompletionRate = monthPossibleTotal
+        ? Math.round((monthDoneTotal / monthPossibleTotal) * 100)
+        : 0;
+
+      document.getElementById("monthWeeksDetails").innerHTML = `
+        <div class="inner-box" style="margin-bottom:12px;border-color:var(--border-strong);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong>إجمالي الشهر ونسبة الإنجاز</strong>
+            <span class="pill-emerald">${monthCompletionRate}% • ${monthDoneTotal} / ${monthPossibleTotal} مهمة</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${monthCompletionRate}%"></div>
+          </div>
+          <div class="muted" style="margin-top:6px;">مجموع الدقائق المنجزة خلال الشهر: ${monthMinutesTotal} دقيقة</div>
+        </div>
+
+        ${weeks.map(w => `
+          <div class="inner-box" style="margin-bottom:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong>الأسبوع ${w.weekIndex} (${w.rangeText})</strong>
+              <span class="pill-emerald">${w.pct}% (${w.doneCount}/${w.possibleCount})</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${w.pct}%"></div>
+            </div>
+            <div class="muted" style="margin-top:5px;">الدقائق المنجزة في هذا الأسبوع: ${w.minutesSum} دقيقة</div>
+          </div>
+        `).join("")}
+      `;
+    }
+
+    /* تبويب الأهداف */
+    function buildGoalsViewHTML() {
+      return `
+        <section class="emerald-card">
+          <h2 style="font-size:1.05rem;color:var(--emerald-bright);margin-bottom:10px;">إضافة هدف جديد</h2>
+          <div class="field-group">
+            <label class="field-label">عنوان الهدف</label>
+            <input id="goalTitleField" type="text" placeholder="مثال: المواظبة على القراءة اليومية" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">نسبة التقدم (%)</label>
+            <input id="goalProgressField" type="number" min="0" max="100" value="0" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">ملاحظات</label>
+            <textarea id="goalNoteField" placeholder="تفاصيل أو خطوات الهدف..."></textarea>
+          </div>
+          <button type="button" class="btn" onclick="createGoalItem()">حفظ الهدف</button>
+        </section>
+
+        <section class="emerald-card">
+          <h2 style="font-size:1.05rem;color:var(--emerald-bright);margin-bottom:10px;">قائمة الأهداف (${state.goals.length})</h2>
+          ${state.goals.length === 0 ? `<p class="muted">لا توجد أهداف مضافة حالياً.</p>` : state.goals.map(g => `
+            <div class="inner-box" style="margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <strong>${escapeHTML(g.title)}</strong>
+                <span class="pill-emerald">${Number(g.progress || 0)}%</span>
+              </div>
+              ${g.note ? `<p class="muted" style="margin-top:4px;">${escapeHTML(g.note)}</p>` : ""}
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${Number(g.progress || 0)}%"></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+                <input type="range" min="0" max="100" value="${Number(g.progress || 0)}" oninput="updateGoalProgressValue('${escapeAttr(g.id)}',this.value)" />
+                <button type="button" class="btn btn-sm btn-danger" onclick="removeGoalItem('${escapeAttr(g.id)}')">حذف</button>
+              </div>
+            </div>
+          `).join("")}
+        </section>
+      `;
+    }
+
+    function createGoalItem() {
+      const title = document.getElementById("goalTitleField").value.trim();
+      const progress = Math.max(0, Math.min(100, Number(document.getElementById("goalProgressField").value || 0)));
+      const note = document.getElementById("goalNoteField").value.trim();
+      if (!title) {
+        showToast("يرجى كتابة عنوان الهدف.");
+        return;
+      }
+      state.goals.unshift({ id: "goal_" + Date.now(), title, progress, note });
+      saveStateSafe();
+      renderApp();
+      showToast("تمت إضافة الهدف.");
+    }
+
+    function updateGoalProgressValue(goalId, val) {
+      const g = state.goals.find(x => x.id === goalId);
+      if (g) {
+        g.progress = Number(val);
+        saveStateSafe();
+        renderApp();
+      }
+    }
+
+    function removeGoalItem(goalId) {
+      state.goals = state.goals.filter(x => x.id !== goalId);
+      saveStateSafe();
+      renderApp();
+    }
+
+    /* تبويب التقويم مع قوائم التجهيز */
+    function buildCalendarViewHTML() {
+      const y = state.calYear;
+      const m = state.calMonth;
+      const firstWeekday = new Date(y, m, 1).getDay();
+      const daysCount = new Date(y, m + 1, 0).getDate();
+      const monthTitle = new Date(y, m, 1).toLocaleDateString("ar", { month: "long", year: "numeric" });
+      const dayEvents = state.events.filter(ev => ev.date === state.selectedDate);
+
+      const cells = [];
+      for (let i = 0; i < firstWeekday; i++) {
+        cells.push(`<div class="cal-cell empty"></div>`);
+      }
+      for (let d = 1; d <= daysCount; d++) {
+        const iso = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        const hasEv = state.events.some(ev => ev.date === iso);
+        const selClass = iso === state.selectedDate ? "selected" : "";
+        cells.push(`
+          <div class="cal-cell ${selClass}" onclick="selectCalendarDate('${iso}')">
+            <strong>${d}</strong>
+            ${hasEv ? `<span class="cal-dot"></span>` : `<span></span>`}
+          </div>
+        `);
+      }
+
+      return `
+        <section class="emerald-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <strong style="color:var(--emerald-bright);">${escapeHTML(monthTitle)}</strong>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-sm btn-ghost" onclick="moveCalendarMonth(-1)">السابق</button>
+              <button type="button" class="btn btn-sm btn-ghost" onclick="moveCalendarMonth(1)">التالي</button>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:0.74rem;color:var(--text-muted);">
+            <span>أحد</span><span>إثنين</span><span>ثلاثاء</span><span>أربعاء</span><span>خميس</span><span>جمعة</span><span>سبت</span>
+          </div>
+          <div class="cal-grid">${cells.join("")}</div>
+        </section>
+
+        <section class="emerald-card">
+          <h2 style="font-size:1.05rem;color:var(--emerald-bright);margin-bottom:10px;">مواعيد وتجهيزات يوم ${formatShortDate(state.selectedDate)}</h2>
+          <div class="field-group">
+            <label class="field-label">تاريخ المناسبة أو التذكير</label>
+            <input id="eventDateField" type="date" value="${state.selectedDate}" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">عنوان المناسبة</label>
+            <input id="eventTitleField" type="text" placeholder="مثال: مناسبة أو موعد مهم" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">قائمة التجهيز (كل سطر بند)</label>
+            <textarea id="eventChecklistField" placeholder="بند التجهيز الأول&#10;بند التجهيز الثاني"></textarea>
+          </div>
+          <button type="button" class="btn" onclick="createCalendarEvent()">إضافة إلى التقويم</button>
+
+          <div style="margin-top:14px;">
+            ${dayEvents.length === 0 ? `<p class="muted">لا توجد مناسبات لهذا اليوم.</p>` : dayEvents.map(ev => {
+              const items = Array.isArray(ev.checklist) ? ev.checklist : [];
+              return `
+                <div class="inner-box" style="margin-bottom:10px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                    <strong>${escapeHTML(ev.title)}</strong>
+                    <button type="button" class="btn btn-sm btn-danger" onclick="deleteCalendarEvent('${escapeAttr(ev.id)}')">حذف</button>
+                  </div>
+                  ${items.map(it => `
+                    <label style="display:flex;align-items:center;gap:8px;margin-top:6px;cursor:pointer;">
+                      <input type="checkbox" ${it.done ? "checked" : ""} onchange="toggleCalendarItem('${escapeAttr(ev.id)}','${escapeAttr(it.id)}')" style="width:auto;" />
+                      <span style="${it.done ? "text-decoration:line-through;color:var(--text-muted);" : ""}">${escapeHTML(it.text)}</span>
+                    </label>
+                  `).join("")}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function selectCalendarDate(iso) {
+      state.selectedDate = iso;
+      saveStateSafe();
+      renderApp();
+    }
+
+    function moveCalendarMonth(delta) {
+      let m = state.calMonth + delta;
+      let y = state.calYear;
+      if (m < 0) { m = 11; y--; }
+      if (m > 11) { m = 0; y++; }
+      state.calMonth = m;
+      state.calYear = y;
+      saveStateSafe();
+      renderApp();
+    }
+
+    function createCalendarEvent() {
+      const date = document.getElementById("eventDateField").value || state.selectedDate;
+      const title = document.getElementById("eventTitleField").value.trim();
+      const lines = document.getElementById("eventChecklistField").value
+        .split("\n")
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      if (!title) {
+        showToast("يرجى كتابة عنوان المناسبة.");
+        return;
+      }
+
+      state.events.push({
+        id: "ev_" + Date.now(),
+        date,
+        title,
+        checklist: lines.map((text, idx) => ({ id: "chk_" + idx + "_" + Date.now(), text, done: false }))
+      });
+      state.selectedDate = date;
+      state.alertDismissed = false;
+      saveStateSafe();
+      renderApp();
+      showToast("تمت إضافة المناسبة وقائمة التجهيز.");
+    }
+
+    function toggleCalendarItem(eventId, itemId) {
+      const ev = state.events.find(e => e.id === eventId);
+      if (!ev || !Array.isArray(ev.checklist)) return;
+      const item = ev.checklist.find(i => i.id === itemId);
+      if (item) {
+        item.done = !item.done;
+        saveStateSafe();
+        renderApp();
+      }
+    }
+
+    function deleteCalendarEvent(eventId) {
+      state.events = state.events.filter(e => e.id !== eventId);
+      saveStateSafe();
+      renderApp();
+    }
+
+    /* تبويب الذكريات — كتاب ثلاثي الأبعاد مع صور متعددة ومعاينة */
+    function getFilteredMemoriesList() {
+      return state.memories.filter(mem => {
+        const catOk = state.bookCategory === "الكل" || mem.category === state.bookCategory;
+        const yr = (mem.date || "").slice(0, 4);
+        const yrOk = state.bookYear === "الكل" || yr === state.bookYear;
+        const q = (state.bookSearch || "").trim().toLowerCase();
+        const searchOk = !q
+          || (mem.title || "").toLowerCase().includes(q)
+          || (mem.text || "").toLowerCase().includes(q)
+          || (mem.date || "").includes(q);
+        return catOk && yrOk && searchOk;
+      });
+    }
+
+    function buildBookPageHTML(entry, sideLabel) {
+      if (!entry) {
+        return `
+          <div>
+            <span class="pill-emerald">${sideLabel}</span>
+            <p class="muted" style="margin-top:12px;">صفحة هادئة في كتاب الذكريات.</p>
+          </div>
+        `;
+      }
+      const photos = Array.isArray(entry.photos) ? entry.photos : [];
+      return `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+            <span class="pill-emerald">${escapeHTML(entry.category || "ذكرى")}</span>
+            <span class="muted">${formatShortDate(entry.date)}</span>
+          </div>
+          <div style="font-weight:800;color:var(--emerald-bright);margin-bottom:6px;">${escapeHTML(entry.title)}</div>
+          <p style="font-size:0.88rem;white-space:pre-line;">${escapeHTML(entry.text)}</p>
+          ${photos.length ? `
+            <div class="photo-grid">
+              ${photos.map((src, idx) => `
+                <div class="photo-thumb-box">
+                  <img src="${src}" onclick="openImageModal('${src}','${escapeAttr(entry.title)}')" alt="صورة" />
+                  <button type="button" class="photo-del-btn" onclick="deleteMemoryPhoto('${escapeAttr(entry.id)}',${idx})">✕</button>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:12px;padding-top:8px;border-top:1px solid var(--border);">
+          <label class="btn btn-sm btn-ghost" style="cursor:pointer;">
+            + صور
+            <input type="file" accept="image/*" multiple style="display:none" onchange="appendMemoryPhotos('${escapeAttr(entry.id)}',event)" />
+          </label>
+          <button type="button" class="btn btn-sm btn-danger" onclick="deleteMemoryEntry('${escapeAttr(entry.id)}')">حذف</button>
+        </div>
+      `;
+    }
+
+    function buildMemoriesViewHTML() {
+      const list = getFilteredMemoriesList();
+      const total = list.length;
+      const idx = total === 0 ? 0 : Math.max(0, Math.min(state.bookPageIndex, total - 1));
+      state.bookPageIndex = idx;
+
+      const leftPage = list[idx] || null;
+      const rightPage = list[idx + 1] || null;
+
+      const categories = ["الكل", "لحظة", "إنجاز", "تأمل", "سفر"];
+      const years = ["الكل", ...Array.from(new Set(state.memories.map(m => (m.date || "").slice(0, 4)).filter(Boolean)))];
+
+      const leafCls = bookFlipClass ? `flip-leaf ${bookFlipClass}` : "flip-leaf";
+      bookFlipClass = "";
+
+      return `
+        <section class="emerald-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <h2 style="font-size:1.05rem;color:var(--emerald-bright);">📖 كتاب الذكريات ثلاثي الأبعاد</h2>
+            <span class="pill-emerald">${total ? `${idx + 1} / ${total}` : "0 / 0"}</span>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px;">
+            <input type="text" placeholder="بحث..." value="${escapeAttr(state.bookSearch)}" oninput="state.bookSearch=this.value;state.bookPageIndex=0;renderApp();" />
+            <select onchange="state.bookCategory=this.value;state.bookPageIndex=0;renderApp();">
+              ${categories.map(c => `<option value="${escapeAttr(c)}" ${state.bookCategory === c ? "selected" : ""}>${escapeHTML(c)}</option>`).join("")}
+            </select>
+            <select onchange="state.bookYear=this.value;state.bookPageIndex=0;renderApp();">
+              ${years.map(y => `<option value="${escapeAttr(y)}" ${state.bookYear === y ? "selected" : ""}>${escapeHTML(y)}</option>`).join("")}
+            </select>
+          </div>
+
+          <div class="book-stage">
+            <div class="book-cover">
+              <div class="book-spread">
+                <div class="book-spine"></div>
+                <div class="${leafCls}"><div class="flip-leaf-panel"></div></div>
+                <div class="book-page">${buildBookPageHTML(leftPage, "صفحة 1")}</div>
+                <div class="book-page">${buildBookPageHTML(rightPage, "صفحة 2")}</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="btn btn-sm btn-ghost" onclick="flipMemoriesBook(-1)" ${idx <= 0 ? "disabled" : ""}>← السابق</button>
+            <button type="button" class="btn btn-sm" onclick="flipMemoriesBook(1)" ${idx + 1 >= total ? "disabled" : ""}>التالي →</button>
+          </div>
+        </section>
+
+        <section class="emerald-card">
+          <h2 style="font-size:1.05rem;color:var(--emerald-bright);margin-bottom:10px;">إضافة ذكرى جديدة</h2>
+          <div class="field-group">
+            <label class="field-label">التاريخ</label>
+            <input id="memDateField" type="date" value="${state.selectedDate}" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">عنوان الذكرى</label>
+            <input id="memTitleField" type="text" placeholder="عنوان الصفحة..." />
+          </div>
+          <div class="field-group">
+            <label class="field-label">التصنيف</label>
+            <select id="memCategoryField">
+              <option value="لحظة">لحظة</option>
+              <option value="إنجاز">إنجاز</option>
+              <option value="تأمل">تأمل</option>
+              <option value="سفر">سفر</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">نص الذكرى</label>
+            <textarea id="memTextField" placeholder="اكتب تفاصيل الذكرى..."></textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label">صور الذكرى (يمكن اختيار أكثر من صورة)</label>
+            <input id="memPhotosField" type="file" accept="image/*" multiple />
+          </div>
+          <button type="button" class="btn" onclick="createMemoryPage()">حفظ الذكرى</button>
+        </section>
+      `;
+    }
+
+    function flipMemoriesBook(dir) {
+      const list = getFilteredMemoriesList();
+      const nextIdx = state.bookPageIndex + dir;
+      if (nextIdx < 0 || nextIdx >= list.length) return;
+      bookFlipClass = dir > 0 ? "go-next" : "go-prev";
+      state.bookPageIndex = nextIdx;
+      saveStateSafe();
+      renderApp();
+    }
+
+    async function createMemoryPage() {
+      const date = document.getElementById("memDateField").value || getTodayISO();
+      const title = document.getElementById("memTitleField").value.trim();
+      const category = document.getElementById("memCategoryField").value;
+      const text = document.getElementById("memTextField").value.trim();
+      const files = Array.from(document.getElementById("memPhotosField").files || []);
+
+      if (!title && !text && files.length === 0) {
+        showToast("يرجى إدخال عنوان أو نص أو صورة.");
+        return;
+      }
+
+      const photos = [];
+      for (const f of files) {
+        try {
+          photos.push(await compressImageToDataUrl(f, 760, 0.72));
+        } catch (_) {}
+      }
+
+      state.memories.unshift({
+        id: "mem_" + Date.now(),
+        date,
+        title: title || "ذكرى",
+        category,
+        text,
+        photos
+      });
+      state.bookPageIndex = 0;
+      saveStateSafe();
+      renderApp();
+      showToast("تمت إضافة الذكرى إلى الكتاب.");
+    }
+
+    async function appendMemoryPhotos(memoryId, event) {
+      const files = Array.from(event.target.files || []);
+      event.target.value = "";
+      if (!files.length) return;
+      const mem = state.memories.find(m => m.id === memoryId);
+      if (!mem) return;
+      mem.photos = Array.isArray(mem.photos) ? mem.photos : [];
+      for (const f of files) {
+        try {
+          mem.photos.push(await compressImageToDataUrl(f, 760, 0.72));
+        } catch (_) {}
+      }
+      saveStateSafe();
+      renderApp();
+    }
+
+    function deleteMemoryPhoto(memoryId, idx) {
+      const mem = state.memories.find(m => m.id === memoryId);
+      if (mem && Array.isArray(mem.photos)) {
+        mem.photos.splice(idx, 1);
+        saveStateSafe();
+        renderApp();
+      }
+    }
+
+    function deleteMemoryEntry(memoryId) {
+      state.memories = state.memories.filter(m => m.id !== memoryId);
+      saveStateSafe();
+      renderApp();
+    }
+
+    /* تبويب عاداتي: نظام المخطوطات + إضافة عادة + ترتيب العادات لكل يوم منفرد */
+    function buildHabitsViewHTML() {
+      const manuscripts = Array.isArray(state.manuscripts) ? state.manuscripts : [];
+      const activeDayKey = state.selectedOrderDay !== undefined ? String(state.selectedOrderDay) : String(new Date().getDay());
+      const activeDayLabel = getWeekdayLabelByKey(activeDayKey);
+      const isCustomForDay = hasCustomOrderForDayKey(activeDayKey);
+      const orderedHabitsForDay = getOrderedHabitsForDayKey(activeDayKey);
+
+      return `
+        <section class="emerald-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <div>
+              <h2 style="font-size:1.05rem;color:var(--emerald-bright);">📜 نظام المخطوطات</h2>
+              <div class="muted">أنشئ مخطوطة تضم عادات ونظاماً يومياً محدداً لفترة زمنية معينة.</div>
+            </div>
+            <button type="button" class="btn btn-sm" onclick="openManuscriptModal(null)">+ إضافة مخطوطة</button>
+          </div>
+
+          ${manuscripts.length === 0 ? `
+            <div class="inner-box" style="text-align:center;padding:16px;">
+              <p class="muted">لا توجد مخطوطات مضافة بعد. اضغط على <strong>+ إضافة مخطوطة</strong> لبناء أول نظام يومي.</p>
+            </div>
+          ` : manuscripts.map(ms => {
+            const msHabits = Array.isArray(ms.habits) ? ms.habits : [];
+            const isExpanded = !!expandedManuscriptIds[ms.id];
+            const periodDays = getManuscriptDurationDays(ms.startDate, ms.endDate);
+            const doneCount = msHabits.filter(h => !!h.done).length;
+            return `
+              <div class="inner-box" style="margin-bottom:10px;border-color:var(--border-strong);">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+                  <div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                      <strong style="font-size:1rem;color:var(--emerald-bright);">📜 ${escapeHTML(ms.title)}</strong>
+                      <span class="pill-emerald">${periodDays > 0 ? `${periodDays} يوم` : "فترة مفتوحة"}</span>
+                      <span class="pill-emerald">${msHabits.length} عادة</span>
+                    </div>
+                    <div class="muted" style="margin-top:4px;">
+                      من ${ms.startDate || "غير محدد"} إلى ${ms.endDate || "غير محدد"}
+                      ${msHabits.length ? ` • المنجز: ${doneCount}/${msHabits.length}` : ""}
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm btn-ghost" onclick="toggleManuscriptExpand('${escapeAttr(ms.id)}')">${isExpanded ? "إخفاء" : "عرض"}</button>
+                    <button type="button" class="btn btn-sm btn-ghost" onclick="openManuscriptModal('${escapeAttr(ms.id)}')">تسمية / تعديل</button>
+                    <button type="button" class="btn btn-sm btn-danger" onclick="requestDeleteManuscript('${escapeAttr(ms.id)}')">حذف</button>
+                  </div>
+                </div>
+
+                ${ms.note ? `<p class="muted" style="margin-top:6px;">${escapeHTML(ms.note)}</p>` : ""}
+
+                ${isExpanded ? `
+                  <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+                    ${msHabits.length === 0 ? `<p class="muted">لا توجد عادات داخل هذه المخطوطة بعد.</p>` : msHabits.map(it => `
+                      <label style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:10px;background:var(--bg-main);border:1px solid var(--border);margin-bottom:6px;cursor:pointer;">
+                        <span style="display:flex;align-items:center;gap:8px;">
+                          <input type="checkbox" ${it.done ? "checked" : ""} onchange="toggleManuscriptHabitDone('${escapeAttr(ms.id)}','${escapeAttr(it.id)}')" style="width:auto;" />
+                          <span style="${it.done ? "text-decoration:line-through;color:var(--text-muted);" : ""}">${escapeHTML(it.name)}</span>
+                        </span>
+                        ${it.time ? `<span class="muted" style="font-size:0.78rem;">⏰ ${escapeHTML(it.time)}</span>` : ""}
+                      </label>
+                    `).join("")}
+                    <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+                      <button type="button" class="btn btn-sm btn-ghost" onclick="applyManuscriptToDailyHabits('${escapeAttr(ms.id)}')">تطبيق العادات في عاداتي اليومية</button>
+                    </div>
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("")}
+        </section>
+
+        <section class="emerald-card">
+          <h2 style="font-size:1.05rem;color:var(--emerald-bright);margin-bottom:10px;">إضافة عادة جديدة</h2>
+          <div class="field-group">
+            <label class="field-label">اسم العادة</label>
+            <input id="habitNameField" type="text" placeholder="مثال: قراءة أو إنجليزي أو شبكات" />
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;" class="field-group">
+            <div>
+              <label class="field-label">التصنيف</label>
+              <input id="habitCatField" type="text" value="عام" />
+            </div>
+            <div>
+              <label class="field-label">مدة المؤقت (بالدقائق)</label>
+              <input id="habitMinField" type="number" min="1" max="360" value="20" />
+            </div>
+          </div>
+          <div class="field-group">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+              <label class="field-label" style="margin-bottom:0;">أيام التكرار المحددة</label>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-ghost" style="padding:3px 8px;font-size:0.74rem;" onclick="applyPresetDays('new','all')">كل الأيام</button>
+                <button type="button" class="btn btn-sm btn-ghost" style="padding:3px 8px;font-size:0.74rem;" onclick="applyPresetDays('new','work')">أيام العمل</button>
+                <button type="button" class="btn btn-sm btn-ghost" style="padding:3px 8px;font-size:0.74rem;" onclick="applyPresetDays('new','weekend')">نهاية الأسبوع</button>
+              </div>
+            </div>
+            <div id="newHabitDaysSelector" class="habit-days-selector">
+              ${WEEK_DAY_OPTIONS.map(d => {
+                const num = Number(d.key);
+                const sel = newHabitSelectedDays.includes(num);
+                return `<button type="button" class="habit-day-toggle ${sel ? "selected" : ""}" onclick="toggleNewHabitDay(${num})" title="${d.label}">${d.short}</button>`;
+              }).join("")}
+            </div>
+          </div>
+          <button type="button" class="btn" onclick="createHabitItem()">إضافة العادة</button>
+        </section>
+
+        <!-- ميزة ترتيب العادات لكل يوم منفرد -->
+        <section class="emerald-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <div>
+              <h2 style="font-size:1.05rem;color:var(--emerald-bright);">⇅ ترتيب العادات لكل يوم منفرد</h2>
+              <div class="muted">اختر اليوم لعرض وترتيب العادات المجدولة له فقط عبر الأسهم أو السحب والإفلات.</div>
+            </div>
+            ${isCustomForDay ? `<button type="button" class="btn btn-sm btn-ghost" onclick="resetDayOrderToDefault('${activeDayKey}')">إعادة لترتيب اليوم الافتراضي</button>` : ""}
+          </div>
+
+          <div class="order-days-bar">
+            ${WEEK_DAY_OPTIONS.map(d => {
+              const isActive = d.key === activeDayKey;
+              const hasCustom = hasCustomOrderForDayKey(d.key);
+              return `
+                <button type="button" class="order-day-btn ${isActive ? "active" : ""} ${hasCustom ? "has-custom" : ""}" onclick="selectOrderDay('${d.key}')" title="${d.label}">
+                  ${d.short}
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <span style="font-weight:700;font-size:0.9rem;">عادات يوم <span style="color:var(--emerald-bright);">${activeDayLabel}</span> (${orderedHabitsForDay.length})</span>
+            <span class="pill-emerald" style="font-size:0.74rem;padding:2px 9px;">${isCustomForDay ? "ترتيب مخصص" : "الترتيب الافتراضي"}</span>
+          </div>
+
+          ${state.habits.length === 0
+            ? `<p class="muted">أضف عاداتك أولاً لتتمكن من ترتيبها لكل يوم.</p>`
+            : orderedHabitsForDay.length === 0
+              ? `<p class="muted">لا توجد عادات مجدولة ليوم <strong>${activeDayLabel}</strong>.</p>`
+              : orderedHabitsForDay.map((h, idx) => {
+            const doneCount = h.completedDates ? Object.values(h.completedDates).filter(Boolean).length : 0;
+            return `
+              <div
+                class="order-habit-row"
+                draggable="true"
+                ondragstart="handleOrderDragStart(event,'${escapeAttr(h.id)}')"
+                ondragover="handleOrderDragOver(event)"
+                ondragleave="handleOrderDragLeave(event)"
+                ondrop="handleOrderDrop(event,'${escapeAttr(h.id)}','${activeDayKey}')"
+                ondragend="handleOrderDragEnd(event)"
+              >
+                <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+                  <span class="order-rank-badge">${idx + 1}</span>
+                  <div style="min-width:0;">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <strong>${escapeHTML(h.name)}</strong>
+                      <span class="pill-emerald" style="font-size:0.72rem;padding:1px 8px;">${escapeHTML(h.category || "عام")}</span>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;margin-top:2px;">
+                      ${formatHabitDaysBadgesHTML(h)}
+                    </div>
+                    <div class="muted" style="font-size:0.78rem;margin-top:2px;">المدة: ${Number(h.minutes || 20)} دقيقة • إجمالي الإنجاز: ${doneCount} يوم</div>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-sm btn-ghost" style="padding:5px 8px;" title="رفع للأعلى" onclick="moveHabitInDayOrder('${activeDayKey}','${escapeAttr(h.id)}',-1)" ${idx === 0 ? "disabled" : ""}>↑</button>
+                  <button type="button" class="btn btn-sm btn-ghost" style="padding:5px 8px;" title="خفض للأسفل" onclick="moveHabitInDayOrder('${activeDayKey}','${escapeAttr(h.id)}',1)" ${idx === orderedHabitsForDay.length - 1 ? "disabled" : ""}>↓</button>
+                  <button type="button" class="btn btn-sm btn-ghost" style="padding:5px 8px;" title="تعديل العادة والأيام" onclick="openEditHabitModal('${escapeAttr(h.id)}')">تعديل</button>
+                  <button type="button" class="btn btn-sm btn-danger" style="padding:5px 8px;" title="حذف العادة" onclick="deleteHabitItem('${escapeAttr(h.id)}')">حذف</button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </section>
+      `;
+    }
+
+    function getManuscriptDurationDays(startISO, endISO) {
+      if (!startISO || !endISO) return 0;
+      const s = new Date(startISO + "T00:00:00");
+      const e = new Date(endISO + "T00:00:00");
+      if (Number.isNaN(s.getTime()) || Number.isNaN(e.getTime())) return 0;
+      const diff = Math.floor((e - s) / 86400000) + 1;
+      return diff > 0 ? diff : 0;
+    }
+
+    function toggleManuscriptExpand(msId) {
+      expandedManuscriptIds[msId] = !expandedManuscriptIds[msId];
+      renderApp();
+    }
+
+    function openManuscriptModal(msId) {
+      editingManuscriptId = msId || null;
+      const titleEl = document.getElementById("manuscriptModalTitle");
+      const nameInput = document.getElementById("msTitleField");
+      const startInput = document.getElementById("msStartDateField");
+      const endInput = document.getElementById("msEndDateField");
+      const noteInput = document.getElementById("msNoteField");
+      const habitInput = document.getElementById("msHabitInput");
+      const timeInput = document.getElementById("msHabitTimeInput");
+
+      habitInput.value = "";
+      timeInput.value = "";
+
+      if (editingManuscriptId) {
+        const ms = (state.manuscripts || []).find(x => x.id === editingManuscriptId);
+        if (!ms) return;
+        titleEl.textContent = "تعديل وتسمية المخطوطة";
+        nameInput.value = ms.title || "";
+        startInput.value = ms.startDate || getTodayISO();
+        endInput.value = ms.endDate || getTodayISO();
+        noteInput.value = ms.note || "";
+        draftManuscriptHabits = (ms.habits || []).map(h => ({ ...h }));
+      } else {
+        titleEl.textContent = "إضافة مخطوطة جديدة";
+        nameInput.value = "";
+        const today = getTodayISO();
+        startInput.value = today;
+        const endDate = new Date(today + "T12:00:00");
+        endDate.setDate(endDate.getDate() + 29);
+        endInput.value = `${endDate.getFullYear()}-${String(endDate.getMonth() + 1).padStart(2, "0")}-${String(endDate.getDate()).padStart(2, "0")}`;
+        noteInput.value = "";
+        draftManuscriptHabits = [];
+      }
+
+      renderDraftManuscriptHabits();
+      document.getElementById("manuscriptModal").classList.add("open");
+      nameInput.focus();
+    }
+
+    function closeManuscriptModal() {
+      document.getElementById("manuscriptModal").classList.remove("open");
+      editingManuscriptId = null;
+      draftManuscriptHabits = [];
+    }
+
+    function applyManuscriptQuickDuration(days) {
+      const startInput = document.getElementById("msStartDateField");
+      const endInput = document.getElementById("msEndDateField");
+      const baseISO = startInput.value || getTodayISO();
+      startInput.value = baseISO;
+      const d = new Date(baseISO + "T12:00:00");
+      d.setDate(d.getDate() + Math.max(0, days - 1));
+      endInput.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function renderDraftManuscriptHabits() {
+      const box = document.getElementById("msDraftHabitsList");
+      if (!box) return;
+      if (!draftManuscriptHabits.length) {
+        box.innerHTML = `<p class="muted" style="font-size:0.82rem;">لم تتم إضافة عادات داخل المخطوطة بعد.</p>`;
+        return;
+      }
+      box.innerHTML = draftManuscriptHabits.map((h, idx) => `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:10px;background:var(--bg-main);border:1px solid var(--border);margin-bottom:6px;">
+          <div>
+            <strong style="font-size:0.86rem;">${escapeHTML(h.name)}</strong>
+            ${h.time ? `<span class="muted" style="margin-right:6px;font-size:0.78rem;">⏰ ${escapeHTML(h.time)}</span>` : ""}
+          </div>
+          <button type="button" class="btn btn-sm btn-danger" onclick="removeDraftManuscriptHabit(${idx})">حذف</button>
+        </div>
+      `).join("");
+    }
+
+    function addDraftManuscriptHabit() {
+      const nameInput = document.getElementById("msHabitInput");
+      const timeInput = document.getElementById("msHabitTimeInput");
+      const name = nameInput.value.trim();
+      const time = timeInput.value.trim();
+      if (!name) {
+        showToast("يرجى كتابة اسم العادة داخل المخطوطة.");
+        return;
+      }
+      draftManuscriptHabits.push({
+        id: "msh_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        name,
+        time,
+        done: false
+      });
+      nameInput.value = "";
+      timeInput.value = "";
+      renderDraftManuscriptHabits();
+      nameInput.focus();
+    }
+
+    function removeDraftManuscriptHabit(idx) {
+      draftManuscriptHabits.splice(idx, 1);
+      renderDraftManuscriptHabits();
+    }
+
+    function saveManuscriptFromModal() {
+      const title = document.getElementById("msTitleField").value.trim();
+      const startDate = document.getElementById("msStartDateField").value;
+      const endDate = document.getElementById("msEndDateField").value;
+      const note = document.getElementById("msNoteField").value.trim();
+
+      if (!title) {
+        showToast("يرجى إدخال اسم المخطوطة.");
+        return;
+      }
+
+      state.manuscripts = Array.isArray(state.manuscripts) ? state.manuscripts : [];
+
+      if (editingManuscriptId) {
+        const idx = state.manuscripts.findIndex(x => x.id === editingManuscriptId);
+        if (idx !== -1) {
+          state.manuscripts[idx] = {
+            ...state.manuscripts[idx],
+            title,
+            startDate,
+            endDate,
+            note,
+            habits: draftManuscriptHabits.map(h => ({ ...h }))
+          };
+          expandedManuscriptIds[editingManuscriptId] = true;
+          showToast("تم تحديث المخطوطة بنجاح.");
+        }
+      } else {
+        const newId = "ms_" + Date.now();
+        state.manuscripts.unshift({
+          id: newId,
+          title,
+          startDate,
+          endDate,
+          note,
+          habits: draftManuscriptHabits.map(h => ({ ...h }))
+        });
+        expandedManuscriptIds[newId] = true;
+        showToast("تمت إضافة المخطوطة الجديدة.");
+      }
+
+      saveStateSafe();
+      closeManuscriptModal();
+      renderApp();
+    }
+
+    function toggleManuscriptHabitDone(msId, habitId) {
+      const ms = (state.manuscripts || []).find(x => x.id === msId);
+      if (!ms || !Array.isArray(ms.habits)) return;
+      const item = ms.habits.find(h => h.id === habitId);
+      if (item) {
+        item.done = !item.done;
+        saveStateSafe();
+        renderApp();
+      }
+    }
+
+    function applyManuscriptToDailyHabits(msId) {
+      const ms = (state.manuscripts || []).find(x => x.id === msId);
+      if (!ms || !Array.isArray(ms.habits) || !ms.habits.length) {
+        showToast("المخطوطة لا تحتوي على عادات لتطبيقها.");
+        return;
+      }
+      let added = 0;
+      ms.habits.forEach(item => {
+        const exists = state.habits.some(h => h.name === item.name && h.category === ms.title);
+        if (!exists) {
+          state.habits.push({
+            id: "habit_" + Date.now() + "_" + Math.floor(Math.random() * 10000),
+            name: item.name,
+            category: ms.title,
+            minutes: 20,
+            completedDates: {},
+            proofs: {}
+          });
+          added++;
+        }
+      });
+      saveStateSafe();
+      renderApp();
+      showToast(added > 0 ? `تم تطبيق ${added} عادة من المخطوطة إلى عاداتك اليومية.` : "جميع عادات هذه المخطوطة مضافة مسبقاً.");
+    }
+
+    function requestDeleteManuscript(msId) {
+      pendingDeleteManuscriptId = msId;
+      openConfirmModal("deleteManuscript");
+    }
+
+    function createHabitItem() {
+      const name = document.getElementById("habitNameField").value.trim();
+      const category = document.getElementById("habitCatField").value.trim() || "عام";
+      const minutes = Math.max(1, Number(document.getElementById("habitMinField").value || 20));
+      if (!name) {
+        showToast("يرجى إدخال اسم العادة.");
+        return;
+      }
+      if (!newHabitSelectedDays.length) {
+        showToast("يجب اختيار يوم واحد على الأقل للعادة.");
+        return;
+      }
+      state.habits.push({
+        id: "habit_" + Date.now(),
+        name,
+        category,
+        minutes,
+        days: [...new Set(newHabitSelectedDays)].sort((a, b) => a - b),
+        completedDates: {},
+        proofs: {}
+      });
+      newHabitSelectedDays = [...ALL_WEEK_DAYS_NUMS];
+      saveStateSafe();
+      renderApp();
+      showToast("تمت إضافة العادة مع أيامها المحددة.");
+    }
+
+    function deleteHabitItem(habitId) {
+      if (activeTimerHabitId === habitId) {
+        stopFocusTimerInterval();
+      }
+      state.habits = state.habits.filter(h => h.id !== habitId);
+      if (state.dailyHabitOrder && typeof state.dailyHabitOrder === "object") {
+        Object.keys(state.dailyHabitOrder).forEach(k => {
+          if (Array.isArray(state.dailyHabitOrder[k])) {
+            state.dailyHabitOrder[k] = state.dailyHabitOrder[k].filter(id => id !== habitId);
+          }
+        });
+      }
+      saveStateSafe();
+      renderApp();
+    }
+
+    /* تصدير واستيراد JSON وإعادة الضبط المؤكدة */
+    function exportJsonBackup() {
+      try {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `aadati-backup-${getTodayISO()}.json`;
+        link.click();
+        URL.revokeObjectURL(url);
+        showToast("تم تصدير النسخة الاحتياطية JSON.");
+      } catch (_) {
+        showToast("تعذر تصدير ملف JSON.");
+      }
+    }
+
+    function handleJsonImport(event) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = "";
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || typeof parsed !== "object") throw new Error("Invalid JSON");
+          pendingImportPayload = parsed;
+          openConfirmModal("import");
+        } catch (_) {
+          showToast("ملف JSON غير صالح.");
+        }
+      };
+      reader.onerror = () => showToast("تعذر قراءة الملف.");
+      reader.readAsText(file);
+    }
+
+    function openConfirmModal(mode) {
+      pendingConfirmAction = mode;
+      const titleEl = document.getElementById("confirmModalTitle");
+      const msgEl = document.getElementById("confirmModalMessage");
+      if (mode === "reset") {
+        titleEl.textContent = "تأكيد إعادة الضبط الآمنة";
+        msgEl.textContent = "سيتم مسح جميع العادات والأهداف والذكريات والمناسبات المحفوظة وإعادة التطبيق إلى وضعه الأولي. هل أنت متأكد؟";
+      } else if (mode === "deleteManuscript") {
+        titleEl.textContent = "تأكيد حذف المخطوطة";
+        msgEl.textContent = "هل أنت متأكد من حذف هذه المخطوطة وجميع العادات المسجلة بداخلها؟";
+      } else {
+        titleEl.textContent = "تأكيد استيراد النسخة الاحتياطية";
+        msgEl.textContent = "سيتم استبدال البيانات الحالية بالبيانات الموجودة في ملف JSON. هل تريد المتابعة؟";
+      }
+      document.getElementById("confirmModal").classList.add("open");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirmModal").classList.remove("open");
+      pendingConfirmAction = null;
+      pendingImportPayload = null;
+      pendingDeleteManuscriptId = null;
+    }
+
+    function executeConfirmedAction() {
+      const mode = pendingConfirmAction;
+      const payload = pendingImportPayload;
+      const deleteMsId = pendingDeleteManuscriptId;
+      closeConfirmModal();
+
+      if (mode === "reset") {
+        stopFocusTimerInterval();
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (_) {}
+        state = createCleanDefaultState();
+        saveStateSafe();
+        renderApp();
+        showToast("تمت إعادة الضبط بنجاح.");
+      } else if (mode === "deleteManuscript" && deleteMsId) {
+        state.manuscripts = (state.manuscripts || []).filter(m => m.id !== deleteMsId);
+        delete expandedManuscriptIds[deleteMsId];
+        saveStateSafe();
+        renderApp();
+        showToast("تم حذف المخطوطة.");
+      } else if (mode === "import" && payload) {
+        stopFocusTimerInterval();
+        state = {
+          ...createCleanDefaultState(),
+          ...payload,
+          habits: Array.isArray(payload.habits) ? payload.habits : [],
+          dailyHabitOrder: payload.dailyHabitOrder && typeof payload.dailyHabitOrder === "object" && !Array.isArray(payload.dailyHabitOrder) ? payload.dailyHabitOrder : {},
+          goals: Array.isArray(payload.goals) ? payload.goals : [],
+          events: Array.isArray(payload.events) ? payload.events : [],
+          memories: Array.isArray(payload.memories) ? payload.memories : [],
+          manuscripts: Array.isArray(payload.manuscripts) ? payload.manuscripts : []
+        };
+        saveStateSafe();
+        renderApp();
+        showToast("تم استيراد البيانات بنجاح.");
+      }
+    }
+
+    function openImageModal(src, caption) {
+      document.getElementById("imageModalSrc").src = src;
+      document.getElementById("imageModalCaption").textContent = caption || "معاينة الصورة";
+      document.getElementById("imageModal").classList.add("open");
+    }
+
+    function closeImageModal() {
+      document.getElementById("imageModal").classList.remove("open");
+    }
+
+    renderApp();
+  </script>
+</body>
+</html>
